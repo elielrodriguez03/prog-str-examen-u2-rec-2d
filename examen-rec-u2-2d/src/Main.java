@@ -11,7 +11,7 @@ public class Main {
 
         while (true) {
             System.out.print("Folio (6 chars) o FIN: ");
-            String folio = sc.next();
+            String folio = sc.nextLine();
 
             if (folio.equalsIgnoreCase("FIN")) break;
 
@@ -26,23 +26,26 @@ public class Main {
                 return;
             }
             int tipo = sc.nextInt();
+            sc.nextLine();
 
             if (!RecoveryService.esTipoValido(tipo)) {
                 System.out.println("Tipo inválido");
                 continue;
             }
 
-            System.out.print("Minutos (1..180): ");
+            System.out.print("Minutos (1-180): ");
             if (!sc.hasNextInt()) {
                 System.out.println("Minutos inválidos");
                 return;
             }
             int minutos = sc.nextInt();
+            sc.nextLine();
 
             if (!RecoveryService.esMinutoValido(minutos)) {
                 System.out.println("Minutos inválidos");
                 continue;
             }
+
 
             // Ticket válido
             totalValidos++;
