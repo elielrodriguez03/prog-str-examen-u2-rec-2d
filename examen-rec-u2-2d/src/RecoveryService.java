@@ -1,32 +1,51 @@
 public class RecoveryService {
 
     public static boolean esFolioValido(String folio) {
-        // TODO:
-        // - null o en blanco -> false
-        // - longitud exacta 6
-        return false;
+
+        if (folio == null) {
+            return false;
+        }
+
+        folio = folio.trim();
+
+        if (folio.isEmpty()) {
+            return false;
+        }
+
+        if (folio.length() != 6) {
+            return false;
+        }
+
+        return true;
     }
 
     public static boolean esTipoValido(int tipo) {
-        // TODO: 1, 2 o 3
-        return false;
+        return tipo == 1 || tipo == 2 || tipo == 3;
     }
 
     public static boolean esMinutoValido(int minutos) {
-        // TODO: 1..180
-        return false;
+        return minutos >= 1 && minutos <= 180;
     }
 
     public static String clasificarCarga(int minutos) {
-        // TODO:
-        // BAJA <= 30
-        // MEDIA 31..90
-        // ALTA > 90
-        return "";
+
+        if (minutos <= 30) {
+            return "BAJA";
+        }
+
+        if (minutos <= 90) {
+            return "MEDIA";
+        }
+
+        return "ALTA";
     }
 
     public static boolean debeEscalar(int tipo, int minutos) {
-        // TODO: tipo Soporte (1) y minutos > 120
+
+        if (tipo == 1 && minutos > 120) {
+            return true;
+        }
+
         return false;
     }
 }
