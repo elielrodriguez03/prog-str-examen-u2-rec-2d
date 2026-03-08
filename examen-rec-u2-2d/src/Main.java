@@ -10,7 +10,7 @@ public class Main {
         int sumaMinutos = 0;
 
         while (true) {
-            System.out.print("Folio (6 chars) o FIN: ");
+            System.out.println("ingresa el folio de 6 caracteres o escribe fin para salir: ");
             String folio = sc.next();
 
             if (folio.equalsIgnoreCase("FIN")) break;
@@ -20,7 +20,7 @@ public class Main {
                 continue;
             }
 
-            System.out.print("Tipo (1=Soporte, 2=Cobranza, 3=Ventas): ");
+            System.out.print("Ingresa una opcion (1=Soporte, 2=Cobranza, 3=Ventas): ");
             if (!sc.hasNextInt()) {
                 System.out.println("Tipo inválido");
                 return;
@@ -32,7 +32,7 @@ public class Main {
                 continue;
             }
 
-            System.out.print("Minutos (1..180): ");
+            System.out.print("Ingresa los minutos (1..180): ");
             if (!sc.hasNextInt()) {
                 System.out.println("Minutos inválidos");
                 return;
