@@ -63,7 +63,7 @@ public class Main {
             }
         }
 
-        System.out.println("\n=== RESUMEN FINAL ===");
+        System.out.println("\n= RESUMEN FINAL =");
         System.out.println("Tickets válidos: " + totalValidos);
         System.out.println("Soporte: " + totalSoporte);
         System.out.println("Cobranza: " + totalCobranza);
