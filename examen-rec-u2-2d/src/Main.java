@@ -3,6 +3,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        sc.nextLine();
 
         int totalValidos = 0;
         int totalSoporte = 0, totalCobranza = 0, totalVentas = 0;
@@ -12,6 +13,7 @@ public class Main {
         while (true) {
             System.out.print("Folio (6 chars) o FIN: ");
             String folio = sc.next();
+            sc.nextLine();
 
             if (folio.equalsIgnoreCase("FIN")) break;
 
@@ -26,6 +28,7 @@ public class Main {
                 return;
             }
             int tipo = sc.nextInt();
+            sc.nextLine();
 
             if (!RecoveryService.esTipoValido(tipo)) {
                 System.out.println("Tipo inválido");
@@ -38,6 +41,7 @@ public class Main {
                 return;
             }
             int minutos = sc.nextInt();
+            sc.nextLine();
 
             if (!RecoveryService.esMinutoValido(minutos)) {
                 System.out.println("Minutos inválidos");
