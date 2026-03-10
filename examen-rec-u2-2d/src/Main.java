@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner leer = new Scanner(System.in);
 
         int totalValidos = 0;
         int totalSoporte = 0, totalCobranza = 0, totalVentas = 0;
@@ -10,54 +10,53 @@ public class Main {
         int sumaMinutos = 0;
 
         while (true) {
-            System.out.print("Folio (6 chars) o FIN: ");
-            String folio = sc.next();
+            System.out.print("Folio (6 caracteres) o FIN: ");
+            String folioEntrada = leer.next();
 
-            if (folio.equalsIgnoreCase("FIN")) break;
+            if (folioEntrada.equalsIgnoreCase("FIN")) break;
 
-            if (!RecoveryService.esFolioValido(folio)) {
+            if (!RecoveryService.esFolioValido(folioEntrada)) {
                 System.out.println("Folio inválido");
                 continue;
             }
 
             System.out.print("Tipo (1=Soporte, 2=Cobranza, 3=Ventas): ");
-            if (!sc.hasNextInt()) {
+            if (!leer.hasNextInt()) {
                 System.out.println("Tipo inválido");
                 return;
             }
-            int tipo = sc.nextInt();
+            int tipoTicket = leer.nextInt();
 
-            if (!RecoveryService.esTipoValido(tipo)) {
+            if (!RecoveryService.esTipoValido(tipoTicket)) {
                 System.out.println("Tipo inválido");
                 continue;
             }
 
             System.out.print("Minutos (1..180): ");
-            if (!sc.hasNextInt()) {
+            if (!leer.hasNextInt()) {
                 System.out.println("Minutos inválidos");
                 return;
             }
-            int minutos = sc.nextInt();
+            int minutosTicket = leer.nextInt();
 
-            if (!RecoveryService.esMinutoValido(minutos)) {
+            if (!RecoveryService.esMinutoValido(minutosTicket)) {
                 System.out.println("Minutos inválidos");
                 continue;
             }
 
-            // Ticket válido
             totalValidos++;
-            sumaMinutos += minutos;
+            sumaMinutos += minutosTicket;
 
-            if (tipo == 1) totalSoporte++;
-            else if (tipo == 2) totalCobranza++;
+            if (tipoTicket == 1) totalSoporte++;
+            else if (tipoTicket == 2) totalCobranza++;
             else totalVentas++;
 
-            String carga = RecoveryService.clasificarCarga(minutos);
+            String carga = RecoveryService.clasificarCarga(minutosTicket);
             if (carga.equals("BAJA")) totalBaja++;
             else if (carga.equals("MEDIA")) totalMedia++;
             else totalAlta++;
 
-            if (RecoveryService.debeEscalar(tipo, minutos)) {
+            if (RecoveryService.debeEscalar(tipoTicket, minutosTicket)) {
                 System.out.println("ESCALADO");
                 break;
             }
