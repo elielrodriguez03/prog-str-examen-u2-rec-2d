@@ -45,6 +45,10 @@ public class Main {
             }
 
             // Ticket válido
+            if (RecoveryService.debeEscalar(tipo, minutos)){
+                System.out.println("ESCALADO");
+                break;
+            }
             totalValidos++;
             sumaMinutos += minutos;
 
@@ -57,10 +61,6 @@ public class Main {
             else if (carga.equals("MEDIA")) totalMedia++;
             else totalAlta++;
 
-            if (RecoveryService.debeEscalar(tipo, minutos)) {
-                System.out.println("ESCALADO");
-                break;
-            }
         }
 
         System.out.println("\n=== RESUMEN FINAL ===");
